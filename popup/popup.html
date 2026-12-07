@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhereB&amp;B</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="../common/scheme.js"></script>
+</head>
+<body>
+    <div class="container">
+        <nav class="top-nav" role="tablist">
+            <button type="button" class="nav-pill active" data-tab="tab-main" role="tab" aria-selected="true">WhereB&B</button>
+            <button type="button" class="nav-pill" data-tab="tab-new2me" role="tab" aria-selected="false">New2Me</button>
+            <button type="button" class="nav-pill" data-tab="tab-settings" role="tab" aria-selected="false">Settings</button>
+        </nav>
+
+        <div class="tab-panel active" id="tab-main" role="tabpanel">
+            <div class="card">
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label for="isEnabled">Enable filtering</label>
+                        <span class="setting-subtext">Apply active filters and highlights on Airbnb</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="isEnabled">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label for="filterLowRating">Filter low-rated properties <span class="info-tip" tabindex="0" data-tip="Properties rated below the minimum are removed from search results. Properties without reviews and shortlisted properties are always shown.">i</span></label>
+                        <span class="setting-subtext">Hide properties rated below the minimum score<br>(properties without ratings are not affected)</span>
+                    </div>
+                    <div class="rating-filter-controls">
+                        <div class="rating-stepper">
+                            <button type="button" class="stepper-btn" id="ratingMinusBtn" title="Decrease by 0.1">-</button>
+                            <input type="number" id="minRatingInput" min="1.0" max="5.0" step="0.1" value="4.0" />
+                            <span class="rating-star">★</span>
+                            <button type="button" class="stepper-btn" id="ratingPlusBtn" title="Increase by 0.1">+</button>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="filterLowRating">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-actions-grid">
+                <div class="feature-card" id="amenityFilterCard">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <line x1="11" y1="8" x2="11" y2="14"></line>
+                                <line x1="8" y1="11" x2="14" y2="11"></line>
+                            </svg>
+                        </div>
+                        <span class="feature-badge" id="activeAmenitiesBadge">600+ options</span>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3>Advanced Amenity Filters</h3>
+                        <p>Filter Airbnb search results by hidden amenities, views, pools, and workspace gear.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <span>Configure amenities</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="feature-card" id="shortlistMainCard">
+                    <div class="feature-card-top">
+                        <div class="feature-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="16" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <span class="feature-badge feature-badge-accent"><span id="shortlistedCountMain">0</span> saved</span>
+                    </div>
+                    <div class="feature-card-body">
+                        <h3>Shortlisted Properties</h3>
+                        <p>Compare properties side by side, override details, organize trips, and track prices.</p>
+                    </div>
+                    <div class="feature-card-footer">
+                        <span>Open comparison table</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-pay">
+                <p class="pay-text">Made with ❤️ and lots of coffee. Would you like to refill my cup?</p>
+                <div class="pay-actions">
+                    <button class="coffee-button" id="coffeeButton">
+                        <svg class="coffee-icon" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M18 8h1a4 4 0 0 1 0 8h-1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="6" y1="1" x2="6" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="10" y1="1" x2="10" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="14" y1="1" x2="14" y2="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Buy me a coffee
+                    </button>
+                    <div class="currency-buttons" id="currencyButtons">
+                        <a href="#" class="currency-btn" id="usdBtn" data-url="https://donate.stripe.com/eVqbJ3d6W1j43nO6HnejK01">$</a>
+                        <a href="#" class="currency-btn" id="gbpBtn" data-url="https://donate.stripe.com/00wdRb2si1j42jK3vbejK00">£</a>
+                        <a href="#" class="currency-btn" id="eurBtn" data-url="https://donate.stripe.com/28E28tgj84vge2s1n3ejK02">€</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="tab-new2me" role="tabpanel">
+            <div class="card new2me-unified-card">
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label for="new2MeEnabled">Enable New2Me <span class="info-tip" tabindex="0" data-tip="New2Me measures how long each property tile has been on your screen in search results, so you can spot properties you have not looked at yet. The timer only runs while you are actually looking: it pauses when the tab is hidden, when the browser window is not focused, and when you step away from the computer.">i</span></label>
+                        <span class="setting-subtext">Track how long each property tile is viewed in search results</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="new2MeEnabled">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label>Mark property as seen after</label>
+                        <span class="setting-subtext">How long a property must be on screen before it counts as seen</span>
+                    </div>
+                    <div class="duration-control">
+                        <button type="button" class="duration-display-btn" id="new2MeDurationDisplay" title="Click to change the duration. Press Enter or click away to save.">
+                            <span id="new2MeDurationText">3 minutes</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                            </svg>
+                        </button>
+                        <div class="duration-edit-group" id="new2MeDurationEdit" style="display: none;">
+                            <input type="number" id="new2MeDurationInput" min="1" step="any" value="180" />
+                            <select id="new2MeUnitSelect" class="unit-select">
+                                <option value="sec" selected>sec</option>
+                                <option value="min">min</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="setting-item">
+                    <div class="setting-label-group">
+                        <label>Display mode <span class="info-tip" tabindex="0" data-tip="Tag new: adds a New badge to properties you have not seen yet. Hide seen: removes properties you have already seen from the results.">i</span></label>
+                        <span class="setting-subtext">Choose how new and already seen properties appear</span>
+                    </div>
+                    <div class="segmented-control" id="new2MeModeControl">
+                        <button type="button" class="segment-btn active" data-mode="tag">Tag new</button>
+                        <button type="button" class="segment-btn" data-mode="hide">Hide seen</button>
+                    </div>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="setting-item stats">
+                    <div class="setting-label-group">
+                        <span>Tracked properties</span>
+                        <span class="setting-subtext" id="seenSubtext">View, filter and delete the viewing history</span>
+                    </div>
+                    <strong id="seenCount">0</strong>
+                    <button id="manageSeenBtn" class="clear-btn" title="View, filter and delete the viewing history, or turn on auto-delete">Manage</button>
+                </div>
+
+                <div class="setting-divider"></div>
+
+                <div class="new2me-preview-inline">
+                    <div class="preview-title">Badge preview</div>
+                    <div class="preview-badges-row">
+                        <div class="preview-item">
+                            <div class="preview-tile">
+                                <span class="preview-pill preview-pill-normal">New</span>
+                            </div>
+                            <span class="preview-caption">Viewed less than the limit</span>
+                        </div>
+                        <div class="preview-item">
+                            <div class="preview-tile">
+                                <span class="preview-pill preview-pill-glow" id="previewNewListingBadge">New Listing</span>
+                            </div>
+                            <span class="preview-caption">No reviews yet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card tracker-link-card" id="openBackgroundTrackerCard" role="button" tabindex="0" aria-label="Open New2Me Background Tracker">
+                <div class="tracker-link-icon">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <line x1="12" y1="3" x2="12" y2="5"></line>
+                        <line x1="12" y1="19" x2="12" y2="21"></line>
+                        <line x1="3" y1="12" x2="5" y2="12"></line>
+                        <line x1="19" y1="12" x2="21" y2="12"></line>
+                    </svg>
+                </div>
+                <div class="tracker-link-body">
+                    <div class="tracker-link-title-row">
+                        <span class="tracker-link-title">Background Tracker</span>
+                        <span class="tracker-link-pill" id="trackerPopupStatusPill">0 active</span>
+                        <span class="tracker-link-unread" id="trackerPopupUnreadBadge" hidden>0 new</span>
+                    </div>
+                    <span class="tracker-link-sub">Check search areas automatically for new properties, cancellations, and price drops</span>
+                </div>
+                <div class="tracker-link-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="tab-settings" role="tabpanel">
+            <div class="card">
+                <div class="setting-item">
+                    <label>Blocked properties in search results <span class="info-tip" tabindex="0" data-tip="Properties you hide with the eye icon can either disappear completely or stay visible in grey.">i</span></label>
+                    <div class="custom-select-wrapper">
+                        <div class="custom-select" id="filterModeSelect">
+                            <span class="custom-select-value">Hide them</span>
+                            <svg class="custom-select-arrow" width="12" height="12" viewBox="0 0 12 12">
+                                <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="custom-select-dropdown" id="filterModeDropdown">
+                            <div class="custom-select-option" data-value="hide">Hide them</div>
+                            <div class="custom-select-option" data-value="greyout">Grey them out</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <label for="hideSimilarPrice">Hide "similar price" suggestions <span class="info-tip" tabindex="0" data-tip="Removes the extra rows Airbnb adds with properties outside your price filter.">i</span></label>
+                    <label class="switch">
+                        <input type="checkbox" id="hideSimilarPrice">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label for="hideSimilarTime">Hide "flexible dates" suggestions <span class="info-tip" tabindex="0" data-tip="Removes the extra rows Airbnb adds with properties available on other dates.">i</span></label>
+                    <label class="switch">
+                        <input type="checkbox" id="hideSimilarTime">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label for="hideSplitStays">Hide split stays <span class="info-tip" tabindex="0" data-tip="Removes Airbnb suggestions that split your trip between two different properties.">i</span></label>
+                    <label class="switch">
+                        <input type="checkbox" id="hideSplitStays">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label for="hideHotelBlocks">Hide hotel recommendations <span class="info-tip" tabindex="0" data-tip="Removes the blocks of hotel suggestions that Airbnb mixes into search results.">i</span></label>
+                    <label class="switch">
+                        <input type="checkbox" id="hideHotelBlocks">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label for="hiResImages">High-resolution images <span class="info-tip" tabindex="0" data-tip="Loads the original full resolution photos. This setting is relevant to some high-res monitors only.">i</span></label>
+                    <label class="switch">
+                        <input type="checkbox" id="hiResImages">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label>Shortlist highlight color <span class="info-tip" tabindex="0" data-tip="The glow color of shortlisted properties in search results and the accent color of the shortlist.">i</span></label>
+                    <div class="custom-color-wrapper">
+                        <div class="custom-color-trigger" id="colorTrigger">
+                            <div class="custom-color-preview" id="colorPreview"></div>
+                        </div>
+                        <div class="custom-color-picker" id="colorPicker">
+                            <div class="color-option" data-color="#FF8C00" style="background: #FF8C00;" title="Orange"></div>
+                            <div class="color-option" data-color="#FFFFFF" style="background: #FFFFFF;" title="White"></div>
+                            <div class="color-option" data-color="#FF0000" style="background: #FF0000;" title="Red"></div>
+                            <div class="color-option" data-color="#9B59B6" style="background: #9B59B6;" title="Purple"></div>
+                            <div class="color-option" data-color="#3498DB" style="background: #3498DB;" title="Blue"></div>
+                            <div class="color-option" data-color="#2B9348" style="background: #2B9348;" title="Green"></div>
+                            <div class="color-option" data-color="#F5C857" style="background: #F5C857;" title="Yellow"></div>
+                            <div class="color-option" data-color="#8C2F39" style="background: #8C2F39;" title="Burgundy"></div>
+                            <div class="color-option" data-color="#1ABC9C" style="background: #1ABC9C;" title="Turquoise"></div>
+                            <div class="color-option" data-color="#34495E" style="background: #34495E;" title="Dark Gray"></div>
+                            <div class="color-option" data-color="#AAAAAA" style="background: #AAAAAA;" title="Light Gray"></div>
+                            <div class="color-option" data-color="#9C7E66" style="background: #9C7E66;" title="Taupe"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-heading">Data management</div>
+
+                <div class="setting-item stats">
+                    <span>Shortlisted properties</span>
+                    <strong id="shortlistedCount">0</strong>
+                    <button id="clearShortlistBtn" class="clear-btn" title="Clear shortlist">Clear</button>
+                </div>
+
+                <div class="setting-item stats">
+                    <span>Blocked properties</span>
+                    <strong id="blockedCount">0</strong>
+                    <button id="manageHiddenBtn" class="clear-btn" title="View, filter and delete your hidden properties">Manage</button>
+                </div>
+
+                <div class="setting-item stats">
+                    <span>Backup and restore</span>
+                    <span></span>
+                    <button id="openDataModalBtn" class="clear-btn">Backup and restore</button>
+                </div>
+            </div>
+            <div class="settings-footer">
+                <button type="button" id="openAboutModalBtn" class="about-pill">About &amp; licences</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="amenityModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Advanced Amenity Filter <span class="info-tip" tabindex="0" data-tip="Select amenities and only properties that have all of them are shown in Airbnb search results.">i</span></h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box">
+                    <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="10" cy="10" r="7"></circle>
+                        <path d="m21 21-6.05-6.05"></path>
+                    </svg>
+                    <input type="text" id="amenitySearch" placeholder="Search 600+ amenities..." />
+                </div>
+                <div class="amenity-list" id="amenityList"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-secondary" id="clearAmenities">Clear All</button>
+                <button class="modal-btn modal-btn-primary" id="applyAmenities">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay amenity-tip-overlay" id="amenityTipModal">
+        <div class="amenity-tip-dialog" id="amenityTipDialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="amenityTipTitle">
+            <button type="button" class="amenity-tip-close" id="closeAmenityTip" aria-label="Close tip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                </svg>
+            </button>
+            <div class="amenity-tip-eyebrow">Quick tip</div>
+            <h3 id="amenityTipTitle">Selected amenities have AND, not OR correlation</h3>
+            <p>Selecting multiple amenities narrows your results further.</p>
+            <p class="amenity-tip-example"><strong>For example:</strong> If you select both <strong>Xbox</strong> and <strong>PlayStation</strong>, Airbnb will only show properties that have both consoles, not properties that have either an Xbox or a PlayStation.</p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="dataModal">
+        <div class="modal-content bk-modal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+            <div class="bk-head">
+                <div class="bk-head-text">
+                    <h2 id="dataModalTitle">Backup and restore</h2>
+                    <p>Keep a copy of your data or move it to another browser.</p>
+                </div>
+                <button type="button" class="bk-close" id="closeDataModal" aria-label="Close">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </div>
+
+            <div class="bk-tabs" role="tablist" aria-label="Backup and restore">
+                <button type="button" class="bk-tab active" role="tab" aria-selected="true" data-bk-tab="export" id="bkTabExport">Export</button>
+                <button type="button" class="bk-tab" role="tab" aria-selected="false" data-bk-tab="import" id="bkTabImport">Import</button>
+            </div>
+
+            <section class="bk-panel" id="bkPanelExport" role="tabpanel" aria-labelledby="bkTabExport">
+                <div class="bk-stats">
+                    <div class="bk-stat"><strong data-stat="shortlist">0</strong><span>Shortlisted</span></div>
+                    <div class="bk-stat"><strong data-stat="hidden">0</strong><span>Hidden</span></div>
+                    <div class="bk-stat"><strong data-stat="trips">0</strong><span>Trips</span></div>
+                    <div class="bk-stat"><strong data-stat="places">0</strong><span>Locations</span></div>
+                </div>
+                <p class="bk-desc" id="exportDesc">Everything is saved in one backup file: your shortlisted BnBs with all details and notes, your trips and custom travel locations with travel times, your blocked properties, your New2Me history, and your settings.</p>
+                <button type="button" class="bk-primary" id="exportDataBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                    <span>Export backup</span>
+                </button>
+            </section>
+
+            <section class="bk-panel" id="bkPanelImport" role="tabpanel" aria-labelledby="bkTabImport" hidden>
+                <label class="bk-drop" id="importDrop">
+                    <input type="file" id="importFile" accept=".wbnb,.csv,application/x-ndjson,text/csv">
+                    <svg class="bk-drop-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9 15 12 12 15 15"/></svg>
+                    <span class="bk-drop-title" id="importFileName">Choose a backup file</span>
+                    <span class="bk-drop-sub" id="importFileSub">A .wbnb or .csv file you exported with WhereB&amp;B</span>
+                </label>
+                <div class="bk-info" id="importFileInfo" hidden></div>
+
+                <div class="bk-label">What to import</div>
+                <div class="bk-choices" id="importChoices">
+                    <label class="bk-check"><input type="checkbox" data-choice="shortlist" disabled><span>Shortlisted BnBs</span><em data-count="shortlist"></em></label>
+                    <label class="bk-check"><input type="checkbox" data-choice="hidden" disabled><span>Blocked properties</span><em data-count="hidden"></em></label>
+                    <label class="bk-check"><input type="checkbox" data-choice="seen" disabled><span>New2Me history</span><em data-count="seen"></em></label>
+                    <label class="bk-check"><input type="checkbox" data-choice="settings" disabled><span>Settings</span><em data-count="settings"></em></label>
+                </div>
+
+                <div class="bk-label">Import mode</div>
+                <div class="bk-segment" role="radiogroup" aria-label="Import mode">
+                    <label class="bk-seg"><input type="radio" name="importMethod" value="replace"><span>Replace current data</span></label>
+                    <label class="bk-seg"><input type="radio" name="importMethod" value="merge" checked><span>Add to existing data</span></label>
+                </div>
+
+                <button type="button" class="bk-primary bk-import-btn" id="importDataBtn" disabled>Import backup</button>
+            </section>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-content history-modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+            <div class="modal-header">
+                <h2><span id="historyTitle">Blocked properties</span> <span class="history-total" id="historyTotal">0</span></h2>
+                <button class="modal-close" id="closeHistoryModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body history-body">
+                <div class="history-auto" id="historyAuto" hidden>
+                    <label class="switch switch-small">
+                        <input type="checkbox" id="historyAutoToggle">
+                        <span class="slider round"></span>
+                    </label>
+                    <label class="history-auto-text" for="historyAutoToggle">Automatically delete entries not seen for</label>
+                    <input type="number" class="history-input history-auto-days" id="historyAutoDays" min="1" max="3650" step="1" value="90" aria-label="Number of days">
+                    <span class="history-auto-unit">days</span>
+                </div>
+
+                <div class="history-tools">
+                    <div class="history-tool-row">
+                        <div class="history-segment" role="radiogroup" aria-label="Filter by">
+                            <button type="button" role="radio" class="active" data-basis="recorded" id="historyBasisRecorded">Date recorded</button>
+                            <button type="button" role="radio" data-basis="travel">Travel dates</button>
+                        </div>
+                        <input type="date" class="history-input history-date" id="historyFrom" aria-label="From">
+                        <span class="history-dash">to</span>
+                        <input type="date" class="history-input history-date" id="historyTo" aria-label="To">
+                        <button type="button" class="history-icon-btn" id="historyResetRange" title="Clear the date range" aria-label="Clear the date range" hidden>&times;</button>
+                    </div>
+                    <div class="history-tool-row">
+                        <span class="history-tool-label">Older than</span>
+                        <input type="number" class="history-input history-age" id="historyAge" min="1" step="1" value="3" aria-label="Age">
+                        <select class="history-input history-unit" id="historyAgeUnit" aria-label="Unit">
+                            <option value="1">days</option>
+                            <option value="7">weeks</option>
+                            <option value="30" selected>months</option>
+                            <option value="365">years</option>
+                        </select>
+                        <button type="button" class="history-btn" id="historySelectOlder">Select</button>
+                        <button type="button" class="history-btn is-danger" id="historyDeleteOlder">Delete</button>
+                    </div>
+                </div>
+
+                <div class="history-table">
+                    <div class="history-row history-row-head" id="historyHead"></div>
+                    <div class="history-scroll" id="historyScroll" tabindex="0" role="listbox" aria-multiselectable="true" aria-label="Entries">
+                        <div class="history-spacer" id="historySpacer"></div>
+                    </div>
+                    <div class="history-empty" id="historyEmpty" hidden></div>
+                </div>
+                <p class="history-hint">Click to select. Ctrl+click adds or removes one entry, and Shift+click selects a range. Press Delete to remove the selection.</p>
+            </div>
+            <div class="modal-footer history-footer">
+                <button class="modal-btn modal-btn-secondary history-delete-all" id="historyDeleteAll">Delete all</button>
+                <button class="modal-btn modal-btn-danger" id="historyDeleteSelected" disabled>Delete selected</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmationModal">
+        <div class="modal-content" style="width: 380px;">
+            <div class="modal-header">
+                <h2>Confirm Action</h2>
+                <button class="modal-close" id="closeConfirmationModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmationMessage" style="font-size: 14px; color: #374151; margin: 0;">Are you sure?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-secondary" id="cancelConfirmationBtn">Cancel</button>
+                <button class="modal-btn modal-btn-primary" id="confirmActionBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="alertModal">
+        <div class="modal-content" style="width: 380px;">
+            <div class="modal-header">
+                <h2 id="alertTitle">Status</h2>
+                <button class="modal-close" id="closeAlertModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="alertMessage" style="font-size: 14px; color: #374151; margin: 0; white-space: pre-line;"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-primary" id="closeAlertBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="aboutModal">
+        <div class="modal-content about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+            <div class="modal-header">
+                <div class="about-modal-head-brand">
+                    <img src="../icons/vector_icon.svg" alt="WhereB&amp;B" class="about-brand-svg" width="20" height="20">
+                    <h2 id="aboutModalTitle">About &amp; licences</h2>
+                </div>
+                <button type="button" class="modal-close" id="closeAboutModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body about-modal-body">
+                <section class="about-section">
+                    <div class="about-meta-row">
+                        <span class="about-badge" id="aboutVersionBadge">WhereB&amp;B</span>
+                        <span class="about-badge">GNU GPL-3.0</span>
+                        <span class="about-badge">Non-commercial</span>
+                    </div>
+                    <h3>About this project</h3>
+                    <p>WhereB&amp;B is an independent personal hobby project built by Bit Nomad for personal use and shared freely so that others may benefit from it, in the same open-source spirit as the millions of free tools, libraries, and protocols that make modern browsers, smartphones, and the web possible. The objective of the extension is to cater for the needs of experienced travellers.</p>
+                    <p>Bit Nomad is a pseudonym, not a company, partnership, or commercial entity. This project is strictly non-commercial, is not operated for profit, and is not intended to become a commercial service. Any optional coffee link is purely a voluntary personal tip with no goods, services, support obligations, or commercial rights provided in return.</p>
+                </section>
+
+                <section class="about-section">
+                    <h3>Legal notice &amp; disclaimers</h3>
+                    <p><strong>No affiliation &amp; nominative trademark notice:</strong> WhereB&amp;B is completely independent and is not affiliated with, endorsed by, sponsored by, or officially connected to Airbnb, Inc. or any other company referenced in this extension. "Airbnb" is a registered trademark of Airbnb, Inc. References to Airbnb are strictly descriptive and nominative, used solely because it is linguistically necessary to identify the public website that this user-side browser extension is designed to assist with.</p>
+                    <p><strong>Public information &amp; local processing:</strong> This extension operates locally inside your own browser using only publicly accessible web pages that you choose to view, together with public open-data mapping, geocoding, and routing services. It does not access private or restricted systems, does not bypass authentication or access controls, and does not connect to scraping servers. Your shortlists, trips, notes, and settings stay locally in your browser. Maps, place search and routes come from outside open-data services, so the locations you look up are sent directly to them from your browser.</p>
+                    <p><strong>No warranty &amp; limitation of liability:</strong> This software is provided "as is" under the GNU General Public License v3.0, without warranty of any kind, express or implied, including merchantability, fitness for a particular purpose, or accuracy of prices, availability, amenities, coordinates, or travel times. Always verify booking terms and prices directly on the booking site before making any reservation. To the maximum extent permitted by applicable law, the author shall not be liable for any claim, damages, or other liability arising from the use of this extension.</p>
+                </section>
+
+                <section class="about-section">
+                    <h3>Extension licence</h3>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>WhereB&amp;B</strong><span>GNU GPL-3.0</span></div>
+                        <p>Free software licensed under the GNU General Public License version 3. You may inspect, modify, and redistribute it under the terms of GPL-3.0.</p>
+                        <a href="https://www.gnu.org/licenses/gpl-3.0.en.html" class="about-link" target="_blank" rel="noopener noreferrer">Read GNU GPL-3.0</a>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h3>Bundled open-source libraries</h3>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>MapLibre GL JS (v5.24.1)</strong><span>BSD-3-Clause</span></div>
+                        <p>Copyright (c) 2023 MapLibre contributors. Includes components derived from mapbox-gl-js v1.13 and earlier (BSD-3-Clause, Copyright (c) 2020 Mapbox), glfx.js (MIT, Copyright (C) 2011 Evan Wallace), and d3-color (BSD-3-Clause, Copyright 2010-2016 Mike Bostock).</p>
+                        <details class="licence-deps">
+                            <summary>Bundled MapLibre GL JS runtime dependencies (21 packages)</summary>
+                            <ul class="licence-deps-list">
+                                <li><strong>@maplibre/maplibre-gl-style-spec</strong> v24.8.1 (ISC / BSD-3-Clause, Copyright MapLibre contributors)</li>
+                                <li><strong>@maplibre/geojson-vt</strong> v6.1.0 (ISC / MIT, Copyright MapLibre contributors, Mapbox)</li>
+                                <li><strong>@maplibre/mlt</strong> v1.1.8 (MIT OR Apache-2.0, Copyright MapLibre contributors)</li>
+                                <li><strong>@maplibre/vt-pbf</strong> v4.3.0 (MIT, Copyright MapLibre contributors, Anand Thakker)</li>
+                                <li><strong>@mapbox/point-geometry</strong> v1.1.0 (ISC, Copyright Mapbox)</li>
+                                <li><strong>@mapbox/tiny-sdf</strong> v2.1.0 (BSD-2-Clause, Copyright Mapbox, Inc.)</li>
+                                <li><strong>@mapbox/unitbezier</strong> v0.0.1 (BSD-2-Clause, Copyright Apple Inc.)</li>
+                                <li><strong>@mapbox/vector-tile</strong> v2.0.4 (BSD-3-Clause, Copyright Mapbox)</li>
+                                <li><strong>@mapbox/whoots-js</strong> v3.1.0 (ISC, Copyright Mapbox)</li>
+                                <li><strong>@mapbox/jsonlint-lines-primitives</strong> v2.0.2 (MIT, Copyright Zachary Carter)</li>
+                                <li><strong>earcut</strong> v3.0.2 (ISC, Copyright Mapbox)</li>
+                                <li><strong>gl-matrix</strong> v3.4.4 (MIT, Copyright Brandon Jones, Colin MacKenzie IV)</li>
+                                <li><strong>kdbush</strong> v4.0.2 (ISC, Copyright Vladimir Agafonkin)</li>
+                                <li><strong>murmurhash-js</strong> v1.0.0 (MIT, Copyright Gary Court)</li>
+                                <li><strong>pbf</strong> v4.0.1 (BSD-3-Clause, Copyright Mapbox)</li>
+                                <li><strong>ieee754</strong> v1.2.1 (BSD-3-Clause, Copyright Fair Oaks Labs, Inc.)</li>
+                                <li><strong>potpack</strong> v2.1.0 (ISC, Copyright Mapbox)</li>
+                                <li><strong>quickselect</strong> v3.0.0 (ISC, Copyright Vladimir Agafonkin)</li>
+                                <li><strong>supercluster</strong> v8.0.1 (ISC, Copyright Mapbox)</li>
+                                <li><strong>tinyqueue</strong> v3.0.0 (ISC, Copyright Vladimir Agafonkin)</li>
+                                <li><strong>csscolorparser</strong> (MIT, Copyright Dean McNamee)</li>
+                            </ul>
+                        </details>
+                        <div class="about-links-row">
+                            <a href="https://github.com/maplibre/maplibre-gl-js/blob/v5.24.1/LICENSE.txt" class="about-link" target="_blank" rel="noopener noreferrer">MapLibre GL JS licence</a>
+                            <a href="../lib/THIRD-PARTY-LICENSES.txt" class="about-link" data-ext-file="lib/THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener noreferrer">Full bundled licence texts</a>
+                        </div>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>tz-lookup (v6.1.25)</strong><span>CC0-1.0</span></div>
+                        <p>Offline coordinate-to-IANA time zone lookup library by The Dark Sky Company, LLC, dedicated to the public domain under CC0 1.0 Universal. Time zone boundary data is sourced from Evan Siroky's timezone-boundary-builder (MIT tooling) using OpenStreetMap data (ODbL).</p>
+                        <div class="about-links-row">
+                            <a href="https://github.com/darkskyapp/tz-lookup" class="about-link" target="_blank" rel="noopener noreferrer">tz-lookup</a>
+                            <a href="https://creativecommons.org/publicdomain/zero/1.0/" class="about-link" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal</a>
+                            <a href="https://github.com/evansiroky/timezone-boundary-builder" class="about-link" target="_blank" rel="noopener noreferrer">timezone-boundary-builder</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h3>Routing &amp; geocoding services</h3>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>Transitous (MOTIS)</strong><span>Open data &amp; MIT engine</span></div>
+                        <p>Community-run public transport routing service powered by MOTIS and open timetable feeds worldwide.</p>
+                        <div class="about-links-row">
+                            <a href="https://transitous.org/sources/" class="about-link" target="_blank" rel="noopener noreferrer">Data sources &amp; licences</a>
+                            <a href="https://transitous.org/donate/" class="about-link" target="_blank" rel="noopener noreferrer">Support Transitous</a>
+                            <a href="https://github.com/motis-project/motis" class="about-link" target="_blank" rel="noopener noreferrer">MOTIS (MIT)</a>
+                        </div>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>OSRM &amp; FOSSGIS</strong><span>BSD-2-Clause / ODbL</span></div>
+                        <p>Open Source Routing Machine and community FOSSGIS routing servers using OpenStreetMap data.</p>
+                        <a href="https://project-osrm.org/" class="about-link" target="_blank" rel="noopener noreferrer">Project OSRM</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>Valhalla (FOSSGIS)</strong><span>MIT / ODbL</span></div>
+                        <p>Open-source routing engine hosted by FOSSGIS using OpenStreetMap data.</p>
+                        <a href="https://github.com/valhalla/valhalla" class="about-link" target="_blank" rel="noopener noreferrer">Valhalla</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>BRouter</strong><span>MIT / ODbL</span></div>
+                        <p>Open-source routing engine using OpenStreetMap and elevation data.</p>
+                        <a href="https://brouter.de/" class="about-link" target="_blank" rel="noopener noreferrer">BRouter</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>Nominatim &amp; Photon</strong><span>GPL-2.0+ / Apache-2.0</span></div>
+                        <p>Place search powered by OpenStreetMap Nominatim and Komoot Photon over OpenStreetMap data (ODbL).</p>
+                        <div class="about-links-row">
+                            <a href="https://nominatim.org/" class="about-link" target="_blank" rel="noopener noreferrer">Nominatim</a>
+                            <a href="https://photon.komoot.io/" class="about-link" target="_blank" rel="noopener noreferrer">Photon</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="about-section">
+                    <h3>Map data &amp; tile providers</h3>
+                    <p class="about-map-note">Interactive attribution and provider details are also shown directly on every map inside the extension.</p>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>OpenStreetMap</strong><span>ODbL</span></div>
+                        <p>Map data copyright OpenStreetMap contributors, available under the Open Database License.</p>
+                        <a href="https://www.openstreetmap.org/copyright" class="about-link" target="_blank" rel="noopener noreferrer">OpenStreetMap copyright</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>OpenFreeMap &amp; OpenMapTiles</strong><span>BSD-3-Clause / CC BY 4.0</span></div>
+                        <p>Free open-source vector map tiles, font glyphs, and OpenMapTiles schema.</p>
+                        <a href="https://openfreemap.org/tos/" class="about-link" target="_blank" rel="noopener noreferrer">OpenFreeMap terms</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>Esri Basemaps</strong><span>Esri Terms (non-commercial)</span></div>
+                        <p>Satellite imagery, labels, and vector topographic basemaps with contours and hillshade. Sources: Esri, TomTom, Garmin, FAO, NOAA, USGS, Maxar, Earthstar Geographics, OpenStreetMap contributors, and the GIS User Community.</p>
+                        <a href="https://www.esri.com/en-us/legal/terms/full-master-agreement" class="about-link" target="_blank" rel="noopener noreferrer">Esri terms of use</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>OpenTopoMap</strong><span>CC BY-SA 3.0</span></div>
+                        <p>Topographic map rendered from OpenStreetMap and SRTM elevation data.</p>
+                        <a href="https://opentopomap.org/about" class="about-link" target="_blank" rel="noopener noreferrer">OpenTopoMap</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>OpenSnowMap</strong><span>CC BY-SA 2.0</span></div>
+                        <p>Ski slopes, trails, and lift overlays from OpenStreetMap data.</p>
+                        <a href="https://www.opensnowmap.org" class="about-link" target="_blank" rel="noopener noreferrer">OpenSnowMap</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>CyclOSM</strong><span>CC BY-SA 2.0</span></div>
+                        <p>Cycling map style and bike lane overlays hosted by OpenStreetMap France.</p>
+                        <a href="https://www.cyclosm.org" class="about-link" target="_blank" rel="noopener noreferrer">CyclOSM</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>&Ouml;PNVKarte (MeMoMaps)</strong><span>CC BY-SA 2.0</span></div>
+                        <p>Public transport map tiles by MeMoMaps using OpenStreetMap data.</p>
+                        <a href="https://memomaps.de" class="about-link" target="_blank" rel="noopener noreferrer">MeMoMaps</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>Mapzen Terrain Tiles</strong><span>Mixed open licences</span></div>
+                        <p>Global elevation tiles hosted on the AWS Open Data Registry.</p>
+                        <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" class="about-link" target="_blank" rel="noopener noreferrer">Terrain attribution</a>
+                    </div>
+                    <div class="licence-item">
+                        <div class="licence-head"><strong>Google Maps Overlays</strong><span>Google Maps Terms</span></div>
+                        <p>Optional transit and traffic map overlays provided under Google Maps terms of service.</p>
+                        <a href="https://www.google.com/intl/en/help/terms_maps/" class="about-link" target="_blank" rel="noopener noreferrer">Google Maps terms</a>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="modal-btn modal-btn-primary" id="doneAboutModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../common/infoTips.js"></script>
+    <script src="../common/csv.js"></script>
+    <script src="../common/travelStore.js"></script>
+    <script src="../common/historyStore.js"></script>
+    <script src="../common/records.js"></script>
+    <script src="../common/wbnb.js"></script>
+    <script src="history.js"></script>
+    <script src="backup.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

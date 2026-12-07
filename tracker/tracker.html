@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New2Me Background Tracker | WhereB&amp;B</title>
+    <link rel="stylesheet" href="../lib/maplibre-gl.css">
+    <link rel="stylesheet" href="../common/attribution.css">
+    <link rel="stylesheet" href="../shortlist/datepicker.css">
+    <link rel="stylesheet" href="tracker.css">
+    <script src="../common/scheme.js"></script>
+</head>
+<body>
+    <div class="trk-app">
+        <header class="trk-header">
+            <div class="trk-brand">
+                <img src="../icons/vector_icon.svg" alt="WhereB&amp;B" width="28" height="28">
+                <h1>New2Me Background Tracker</h1>
+            </div>
+            <div class="trk-header-actions">
+                <div class="last-check-pill" id="lastCheckPill" title="Most recent background check">
+                    <span class="last-check-label">LAST CHECK</span>
+                    <strong id="lastCheckValue">Never</strong>
+                </div>
+                <button type="button" class="trk-btn trk-btn-outline" id="openLabLogsBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6"></path>
+                        <path d="M10 3v5.4a2 2 0 0 1-.5 1.3L4.7 16a3 3 0 0 0 2.3 5h10a3 3 0 0 0 2.3-5l-4.8-6.3a2 2 0 0 1-.5-1.3V3"></path>
+                        <path d="M8.5 14h7"></path>
+                    </svg>
+                    <span>Lab &amp; Logs</span>
+                    <span class="log-error-dot" id="logErrorDot" hidden></span>
+                </button>
+                <button type="button" class="trk-btn trk-btn-outline" id="checkAllBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12a9 9 0 1 1-3-6.7"></path>
+                        <polyline points="21 3 21 9 15 9"></polyline>
+                    </svg>
+                    <span id="checkAllBtnLabel">Check all</span>
+                </button>
+                <button type="button" class="trk-btn trk-btn-primary" id="newTrackerBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>New tracker</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="trk-progress-banner" id="progressBanner" hidden aria-live="polite">
+            <div class="trk-progress-main">
+                <span class="trk-spinner" aria-hidden="true"></span>
+                <div class="trk-progress-text">
+                    <div class="trk-progress-headline">
+                        <strong id="progTrackerName">Checking tracker</strong>
+                        <span class="trk-progress-sep">&middot;</span>
+                        <span id="progAreaLabel">Area 1</span>
+                        <span class="trk-progress-sep">&middot;</span>
+                        <span id="progPageLabel">Page 1 of 15</span>
+                    </div>
+                    <div class="trk-progress-sub" id="progPhaseLabel">Fetching search results...</div>
+                </div>
+            </div>
+            <div class="trk-progress-right">
+                <span class="trk-progress-metrics" id="progMetrics">0 scanned</span>
+                <button type="button" class="trk-btn trk-btn-small trk-btn-danger-outline" id="stopRunBtn">Stop</button>
+            </div>
+        </section>
+
+        <main class="trk-workspace">
+            <aside class="trk-sidebar">
+                <div class="trk-sidebar-card">
+                    <div class="trk-sidebar-head">
+                        <div class="trk-sidebar-title-wrap">
+                            <h2>Tracked searches</h2>
+                            <span class="trk-count-pill" id="trackedSearchesCount">0</span>
+                        </div>
+                        <button type="button" class="trk-link-btn" id="openShortlistBtn">Open Shortlist</button>
+                    </div>
+                    <div class="trk-tracker-list" id="trackerList"></div>
+                </div>
+            </aside>
+
+            <section class="trk-feed">
+                <div class="trk-toolbar">
+                    <div class="trk-status-tabs" id="statusTabs" role="tablist" aria-label="Filter by alert status">
+                        <button type="button" class="trk-status-tab active" data-kind="all">
+                            <span>All</span>
+                            <em id="countAll">0</em>
+                        </button>
+                        <button type="button" class="trk-status-tab" data-kind="new">
+                            <span>New property</span>
+                            <em id="countNew">0</em>
+                        </button>
+                        <button type="button" class="trk-status-tab" data-kind="cancellation">
+                            <span>Cancellation</span>
+                            <em id="countCancellation">0</em>
+                        </button>
+                        <button type="button" class="trk-status-tab" data-kind="price_drop">
+                            <span>Price drop</span>
+                            <em id="countPriceDrop">0</em>
+                        </button>
+                    </div>
+
+                    <div class="trk-toolbar-controls">
+                        <select class="trk-select" id="filterTrackerSelect" aria-label="Filter by tracker">
+                            <option value="all">All trackers</option>
+                        </select>
+
+                        <label class="trk-checkbox-inline">
+                            <input type="checkbox" id="unreadOnlyCheck">
+                            <span>Unread only</span>
+                        </label>
+
+                        <select class="trk-select" id="sortSelect" aria-label="Sort properties">
+                            <option value="newest">Newest found</option>
+                            <option value="price_asc">Price: low to high</option>
+                            <option value="price_desc">Price: high to low</option>
+                            <option value="rating_desc">Highest rated</option>
+                            <option value="drop_desc">Largest price drop</option>
+                        </select>
+
+                        <button type="button" class="trk-link-btn" id="markAllReadBtn">Mark all read</button>
+                    </div>
+                </div>
+
+                <div class="trk-grid" id="propertyGrid"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="trk-modal-backdrop" id="editorModal" hidden>
+        <div class="trk-editor-dialog" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+            <div class="trk-modal-head">
+                <h2 id="editorModalTitle">New tracking</h2>
+                <button type="button" class="trk-icon-close" id="closeEditorBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="trk-editor-body">
+                <div class="trk-editor-form" id="editorFormScroll">
+                    <div class="trk-form-section">
+                        <div class="trk-section-kicker">SEARCH</div>
+                        <label class="trk-field-label" for="fName">Name</label>
+                        <input type="text" id="fName" class="trk-input" placeholder="e.g. Lisbon, Alfama and Graca, July" autocomplete="off">
+
+                        <label class="trk-field-label" for="fSourceUrl">Airbnb search URL</label>
+                        <textarea id="fSourceUrl" class="trk-textarea" rows="2" placeholder="Paste a search URL from Airbnb. Dates, guests, filters, and the map area are imported."></textarea>
+
+                        <div class="trk-inline-btns">
+                            <button type="button" class="trk-btn trk-btn-outline trk-btn-small" id="importUrlBtn">Import from URL</button>
+                            <button type="button" class="trk-btn trk-btn-ghost trk-btn-small" id="useOpenTabBtn">Use my open Airbnb tab</button>
+                        </div>
+                        <div class="trk-open-tabs-picker" id="openTabsPicker" hidden></div>
+                        <div class="trk-import-note" id="importStatusNote" hidden></div>
+                    </div>
+
+                    <div class="trk-form-divider"></div>
+
+                    <div class="trk-form-section">
+                        <div class="trk-section-kicker">WHAT TO WATCH</div>
+                        <label class="trk-check-row">
+                            <input type="checkbox" id="fWatchNew" checked>
+                            <span>Newly listed properties</span>
+                        </label>
+                        <label class="trk-check-row">
+                            <input type="checkbox" id="fWatchAvailable" checked>
+                            <span>Became available (cancellations or newly within budget)</span>
+                        </label>
+                        <label class="trk-check-row">
+                            <input type="checkbox" id="fWatchPriceDrop" checked>
+                            <span>Price drops on already matching properties</span>
+                        </label>
+                        <div class="trk-sub-setting" id="priceDropThresholdWrap">
+                            <label for="fPriceDropPct">Minimum price drop to alert</label>
+                            <div class="trk-suffix-input">
+                                <input type="number" id="fPriceDropPct" min="1" max="90" step="1" value="15">
+                                <span>%</span>
+                            </div>
+                        </div>
+                        <div class="trk-callout-warn" id="datesNeededCallout" hidden>
+                            Availability tracking requires stay dates. Without dates, Airbnb displays listings regardless of calendar availability.
+                        </div>
+                    </div>
+
+                    <div class="trk-form-divider"></div>
+
+                    <div class="trk-form-section">
+                        <div class="trk-section-kicker">STAY</div>
+                        <label class="trk-field-label">Dates</label>
+                        <div class="trk-date-trigger-wrap">
+                            <button type="button" class="trk-date-btn" id="fDatesBtn">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                <span id="fDatesLabel">Add dates</span>
+                            </button>
+                            <button type="button" class="trk-date-clear" id="fDatesClearBtn" title="Clear dates" hidden>&times;</button>
+                        </div>
+
+                        <div class="trk-guests-grid">
+                            <div class="trk-guest-box">
+                                <div class="trk-guest-meta">
+                                    <strong>Adults</strong>
+                                    <span>Ages 13 or above</span>
+                                </div>
+                                <div class="trk-stepper">
+                                    <button type="button" data-step="adults" data-delta="-1" aria-label="Decrease adults">-</button>
+                                    <span id="valAdults">2</span>
+                                    <button type="button" data-step="adults" data-delta="1" aria-label="Increase adults">+</button>
+                                </div>
+                            </div>
+                            <div class="trk-guest-box">
+                                <div class="trk-guest-meta">
+                                    <strong>Children</strong>
+                                    <span>Ages 2 to 12</span>
+                                </div>
+                                <div class="trk-stepper">
+                                    <button type="button" data-step="children" data-delta="-1" aria-label="Decrease children">-</button>
+                                    <span id="valChildren">0</span>
+                                    <button type="button" data-step="children" data-delta="1" aria-label="Increase children">+</button>
+                                </div>
+                            </div>
+                            <div class="trk-guest-box">
+                                <div class="trk-guest-meta">
+                                    <strong>Infants</strong>
+                                    <span>Under 2</span>
+                                </div>
+                                <div class="trk-stepper">
+                                    <button type="button" data-step="infants" data-delta="-1" aria-label="Decrease infants">-</button>
+                                    <span id="valInfants">0</span>
+                                    <button type="button" data-step="infants" data-delta="1" aria-label="Increase infants">+</button>
+                                </div>
+                            </div>
+                            <div class="trk-guest-box">
+                                <div class="trk-guest-meta">
+                                    <strong>Pets</strong>
+                                    <span>Service animals too</span>
+                                </div>
+                                <div class="trk-stepper">
+                                    <button type="button" data-step="pets" data-delta="-1" aria-label="Decrease pets">-</button>
+                                    <span id="valPets">0</span>
+                                    <button type="button" data-step="pets" data-delta="1" aria-label="Increase pets">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trk-form-divider"></div>
+
+                    <div class="trk-form-section">
+                        <div class="trk-section-kicker">FILTERS</div>
+
+                        <label class="trk-field-label">Type of place</label>
+                        <div class="trk-chip-group" id="roomTypeChips">
+                            <button type="button" class="trk-chip active" data-room="any">Any</button>
+                            <button type="button" class="trk-chip" data-room="Entire home/apt">Entire home</button>
+                            <button type="button" class="trk-chip" data-room="Private room">Private room</button>
+                            <button type="button" class="trk-chip" data-room="Shared room">Shared room</button>
+                            <button type="button" class="trk-chip" data-room="Hotel room">Hotel room</button>
+                        </div>
+
+                        <label class="trk-field-label">Property type</label>
+                        <div class="trk-chip-group" id="propTypeChips">
+                            <button type="button" class="trk-chip active" data-prop="any">Any</button>
+                            <button type="button" class="trk-chip" data-prop="house">House</button>
+                            <button type="button" class="trk-chip" data-prop="apartment">Apartment</button>
+                            <button type="button" class="trk-chip" data-prop="guesthouse">Guesthouse</button>
+                            <button type="button" class="trk-chip" data-prop="hotel">Hotel</button>
+                        </div>
+
+                        <div class="trk-price-head">
+                            <label class="trk-field-label">Price range</label>
+                            <div class="trk-mini-seg" id="priceModeToggle">
+                                <button type="button" class="active" data-pmode="total">Total price</button>
+                                <button type="button" data-pmode="night">Per night</button>
+                            </div>
+                        </div>
+
+                        <div class="trk-price-inputs">
+                            <input type="number" id="fPriceMin" class="trk-input" min="0" step="1" placeholder="Min">
+                            <span class="trk-range-to">to</span>
+                            <input type="number" id="fPriceMax" class="trk-input" min="0" step="1" placeholder="Max">
+                        </div>
+
+                        <select id="fCurrency" class="trk-select trk-select-full" aria-label="Currency"></select>
+                    </div>
+
+                    <div class="trk-form-divider"></div>
+
+                    <div class="trk-form-section">
+                        <div class="trk-section-kicker">CHECKING</div>
+
+                        <label class="trk-field-label">Check every</label>
+                        <div class="trk-freq-row">
+                            <div class="trk-suffix-input">
+                                <input type="number" id="fIntervalDays" min="0" max="30" step="1" value="0">
+                                <span>days</span>
+                            </div>
+                            <div class="trk-suffix-input">
+                                <input type="number" id="fIntervalHours" min="0" max="72" step="0.5" value="6">
+                                <span>hours</span>
+                            </div>
+                        </div>
+
+                        <div class="trk-window-header">
+                            <label class="trk-check-row">
+                                <input type="checkbox" id="fWindowEnabled" checked>
+                                <span>Only run during allowed hours</span>
+                            </label>
+                        </div>
+                        <div class="trk-window-box" id="windowInputsWrap">
+                            <div class="trk-time-range">
+                                <span>Between</span>
+                                <input type="time" id="fWindowStart" class="trk-time-input" value="19:00">
+                                <span>and</span>
+                                <input type="time" id="fWindowEnd" class="trk-time-input" value="23:00">
+                            </div>
+                            <p class="trk-help-text">If the browser is closed at the start time, the check runs automatically at the next opportunity within this window.</p>
+                        </div>
+
+                        <label class="trk-field-label">Randomised pause between pages</label>
+                        <div class="trk-pause-row">
+                            <div class="trk-suffix-input">
+                                <input type="number" id="fPauseMin" min="500" max="120000" step="100" value="2500">
+                                <span>ms</span>
+                            </div>
+                            <span class="trk-range-to">to</span>
+                            <div class="trk-suffix-input">
+                                <input type="number" id="fPauseMax" min="500" max="180000" step="100" value="7000">
+                                <span>ms</span>
+                            </div>
+                        </div>
+                        <p class="trk-help-text">Picks a random delay between pages so background checks pace requests naturally.</p>
+
+                        <details class="trk-adv-box">
+                            <summary>Advanced efficiency settings</summary>
+                            <div class="trk-adv-body">
+                                <label class="trk-field-label" for="fAreaGrouping">Area grouping</label>
+                                <select id="fAreaGrouping" class="trk-select trk-select-full">
+                                    <option value="auto">Automatic (combine nearby areas)</option>
+                                    <option value="separate">One query per drawn area</option>
+                                </select>
+
+                                <label class="trk-field-label" for="fMaxPages">Maximum pages per area (18 listings per page)</label>
+                                <input type="number" id="fMaxPages" class="trk-input" min="1" max="15" step="1" value="15">
+
+                                <label class="trk-check-row trk-check-top">
+                                    <input type="checkbox" id="fAutoSplit" checked>
+                                    <div>
+                                        <strong>Auto-split crowded areas</strong>
+                                        <span class="trk-help-block">If an area exceeds 15 pages (around 270 matching listings), subdivide it into smaller sub-areas so no property is missed. Learned splits are remembered.</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </details>
+
+                        <label class="trk-check-row trk-check-top trk-notify-check">
+                            <input type="checkbox" id="fDesktopNotify" checked>
+                            <div>
+                                <strong>Desktop and browser notification</strong>
+                                <span class="trk-help-block">Notify me when a background check finishes with new matches</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="trk-editor-map-pane">
+                    <div class="trk-map-toolbar">
+                        <div class="trk-draw-tools" role="group" aria-label="Map drawing mode">
+                            <button type="button" class="trk-tool-btn active" data-tool="pan" title="Pan and zoom the map">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 9l-3 3 3 3"></path>
+                                    <path d="M9 5l3-3 3 3"></path>
+                                    <path d="M15 19l-3 3-3-3"></path>
+                                    <path d="M19 9l3 3-3 3"></path>
+                                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                                    <line x1="12" y1="2" x2="12" y2="22"></line>
+                                </svg>
+                                <span>Move</span>
+                            </button>
+                            <button type="button" class="trk-tool-btn" data-tool="rectangle" title="Draw a rectangular search area">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                                </svg>
+                                <span>Rectangle</span>
+                            </button>
+                            <button type="button" class="trk-tool-btn" data-tool="freeform" title="Draw a freeform neighbourhood boundary">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                                </svg>
+                                <span>Freeform</span>
+                            </button>
+                        </div>
+
+                        <div class="trk-place-search">
+                            <input type="text" id="mapPlaceInput" class="trk-input" placeholder="Jump to a place" autocomplete="off">
+                            <div class="trk-place-results" id="mapPlaceResults" hidden></div>
+                        </div>
+                    </div>
+
+                    <div class="trk-map-stage" id="mapStage">
+                        <div class="trk-map-canvas" id="editorMap"></div>
+                        <svg class="trk-draw-overlay" id="drawOverlay" aria-hidden="true">
+                            <path id="drawPreviewPath" d=""></path>
+                        </svg>
+                        <div class="trk-map-zoom">
+                            <button type="button" id="mapZoomIn" aria-label="Zoom in">+</button>
+                            <button type="button" id="mapZoomOut" aria-label="Zoom out">&minus;</button>
+                        </div>
+                        <div class="trk-map-hint" id="mapDrawHint" hidden>Hold the mouse button and draw around a neighbourhood</div>
+                    </div>
+
+                    <div class="trk-areas-summary" id="areasQuerySummary">No custom map areas drawn. Checks will use the location from your Airbnb search URL.</div>
+                    <div class="trk-areas-chips" id="areasChipsList"></div>
+                </div>
+            </div>
+
+            <div class="trk-modal-foot">
+                <div class="trk-modal-foot-error" id="editorErrorMsg"></div>
+                <div class="trk-modal-foot-btns">
+                    <button type="button" class="trk-btn trk-btn-outline" id="cancelEditorBtn">Cancel</button>
+                    <button type="button" class="trk-btn trk-btn-outline" id="saveTrackerBtn">Save</button>
+                    <button type="button" class="trk-btn trk-btn-primary" id="saveAndCheckBtn">Save and check now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="trk-modal-backdrop" id="labLogsModal" hidden>
+        <div class="trk-logs-dialog" role="dialog" aria-modal="true" aria-labelledby="labLogsTitle">
+            <div class="trk-modal-head">
+                <div class="trk-logs-head-left">
+                    <h2 id="labLogsTitle">Lab &amp; Logs</h2>
+                    <div class="trk-mini-seg" id="labModalTabs">
+                        <button type="button" class="active" data-ltab="logs">Activity logs</button>
+                        <button type="button" data-ltab="lab">Test &amp; Inspector</button>
+                    </div>
+                </div>
+                <button type="button" class="trk-icon-close" id="closeLabLogsBtn" aria-label="Close">&times;</button>
+            </div>
+
+            <div class="trk-logs-panel" id="panelLogs">
+                <div class="trk-logs-toolbar">
+                    <div class="trk-chip-group" id="logLevelFilter">
+                        <button type="button" class="trk-chip active" data-level="all">All</button>
+                        <button type="button" class="trk-chip" data-level="success">New finds</button>
+                        <button type="button" class="trk-chip" data-level="error">Errors</button>
+                    </div>
+                    <button type="button" class="trk-btn trk-btn-outline trk-btn-small" id="clearLogsBtn">Clear logs</button>
+                </div>
+                <div class="trk-logs-list" id="logsList"></div>
+            </div>
+
+            <div class="trk-logs-panel" id="panelLab" hidden>
+                <div class="trk-lab-controls">
+                    <p class="trk-help-text">Run a single-page direct background fetch against any Airbnb search URL or saved tracker to verify parsed listings, prices, and pagination cursors without modifying your baseline.</p>
+                    <div class="trk-lab-input-row">
+                        <input type="text" id="labTestUrlInput" class="trk-input" placeholder="Paste an Airbnb search URL to test...">
+                        <button type="button" class="trk-btn trk-btn-primary" id="runLabUrlTestBtn">Test URL</button>
+                    </div>
+                </div>
+                <div class="trk-lab-output" id="labTestOutput">
+                    <div class="trk-empty-inline">Select Test on any tracked search or paste an Airbnb search URL above.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="trk-modal-backdrop" id="confirmModal" hidden>
+        <div class="trk-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+            <div class="trk-modal-head">
+                <h2 id="confirmTitle">Confirm action</h2>
+                <button type="button" class="trk-icon-close" id="closeConfirmBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="trk-confirm-body">
+                <p id="confirmMessage"></p>
+            </div>
+            <div class="trk-modal-foot">
+                <div></div>
+                <div class="trk-modal-foot-btns">
+                    <button type="button" class="trk-btn trk-btn-outline" id="cancelConfirmBtn">Cancel</button>
+                    <button type="button" class="trk-btn trk-btn-primary" id="acceptConfirmBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../lib/maplibre-gl-csp.js"></script>
+    <script src="../common/mapAttribution.js"></script>
+    <script src="../common/mapKit.js"></script>
+    <script src="../common/listingModel.js"></script>
+    <script src="../common/historyStore.js"></script>
+    <script src="../common/records.js"></script>
+    <script src="../shortlist/datepicker.js"></script>
+    <script src="../common/trackerModel.js"></script>
+    <script src="../common/trackerParser.js"></script>
+    <script src="tracker.js"></script>
+</body>
+</html>

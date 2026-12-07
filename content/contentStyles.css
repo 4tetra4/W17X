@@ -1,0 +1,448 @@
+.airbxb-btn-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 100;
+}
+
+.airbxb-shortlist-btn,
+.airbxb-dislike-btn {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.58);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  outline: none;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+  position: relative;
+  z-index: 101;
+  pointer-events: auto;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  padding: 0;
+}
+
+.airbxb-shortlist-btn:hover,
+.airbxb-dislike-btn:hover {
+  background: rgba(0, 0, 0, 0.76);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.airbxb-shortlist-btn svg,
+.airbxb-dislike-btn svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  stroke: white;
+}
+
+.airbxb-dislike-btn.airbxb-active {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.airbxb-compact-btn {
+  position: absolute !important;
+  z-index: 102 !important;
+}
+
+.airbxb-shortlist-btn.airbxb-compact-btn {
+  top: 30px !important;
+  right: 4px !important;
+}
+
+.airbxb-dislike-btn.airbxb-compact-btn {
+  top: 56px !important;
+  right: 4px !important;
+}
+
+.airbxb-map-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: rgb(255, 255, 255) !important;
+  box-shadow: rgba(0, 0, 0, 0.12) 0px 6px 16px !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: box-shadow 0.2s ease !important;
+  position: relative !important;
+  z-index: 101 !important;
+  pointer-events: auto !important;
+  margin: 0 !important;
+  margin-right: 8px !important;
+  padding: 0 !important;
+  color: rgb(34, 34, 34) !important;
+  flex-shrink: 0 !important;
+  transform: translateZ(0) !important;
+  backface-visibility: hidden !important;
+}
+
+.airbxb-map-btn:hover {
+  box-shadow: rgba(0, 0, 0, 0.18) 0px 6px 20px !important;
+}
+
+.airbxb-map-btn svg {
+  display: block !important;
+  stroke: currentColor !important;
+  fill: none !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.airbxb-map-btn.airbxb-dislike-btn.airbxb-active {
+  background: rgb(240, 240, 240) !important;
+  color: rgb(113, 113, 113) !important;
+}
+
+.airbxb-card-grey {
+  filter: grayscale(1) saturate(0) contrast(0.9);
+  opacity: 0.38;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.airbxb-card-grey-map {
+  filter: grayscale(1) saturate(0) contrast(0.95);
+  opacity: 0.9;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.airbxb-card-hide {
+  display: none !important;
+}
+
+.airbxb-similar-hide {
+  display: none !important;
+}
+
+.airbxb-split-stays-hide {
+  display: none !important;
+}
+
+.airbxb-card-shortlisted {
+  box-shadow:
+    0 0 0 2px rgba(255, 140, 0, 0.8),
+    0 0 8px 2px rgba(255, 140, 0, 0.6),
+    0 0 16px 4px rgba(255, 140, 0, 0.4),
+    0 0 24px 6px rgba(255, 140, 0, 0.2),
+    0 0 32px 8px rgba(255, 140, 0, 0.1) !important;
+  border-radius: 12px;
+  transition: box-shadow 0.3s ease;
+}
+
+.airbxb-card-rel {
+  position: relative !important;
+}
+
+.airbxb-slot {
+  position: absolute;
+  top: 48px;
+  right: 8px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.airbxb-slot .airbxb-dislike-btn,
+.airbxb-slot .airbxb-shortlist-btn {
+  pointer-events: auto;
+}
+
+.airbxb-listing-btn {
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.airbxb-listing-btn.airbxb-standalone {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 8px !important;
+  border-radius: 8px !important;
+  border: none !important;
+  background: transparent !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 18px !important;
+  font-weight: 500 !important;
+  text-decoration: underline !important;
+  color: #222222 !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+}
+
+.airbxb-listing-btn.airbxb-standalone:hover {
+  background-color: #f7f7f7 !important;
+}
+
+.airbxb-standalone .airbxb-listing-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.airbxb-standalone .airbxb-listing-btn-icon,
+.airbxb-standalone svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.airbxb-listing-btn.hide-active,
+.airbxb-listing-btn.hide-active * {
+  color: #6b7280 !important;
+}
+
+[data-section-id="HERO_DEFAULT"].airbxb-hero-greyed,
+[data-plugin-in-point-id="HERO_DEFAULT"].airbxb-hero-greyed {
+  filter: grayscale(1) saturate(0) contrast(0.85);
+  opacity: 0.5;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.airbxb-new2me-badge {
+  position: absolute !important;
+  bottom: 10px !important;
+  right: 10px !important;
+  z-index: 45 !important;
+  pointer-events: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 3px 9px !important;
+  border-radius: 6px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  line-height: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.2px !important;
+  color: #000000 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  backdrop-filter: blur(6px) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+  white-space: nowrap !important;
+}
+
+.airbxb-new2me-badge.airbxb-new2me-new-listing {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.airbxb-layers {
+  position: relative;
+  margin: 18px 0 0 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  z-index: 5;
+}
+
+.airbxb-layers-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px 0 13px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.airbxb-layers-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.airbxb-layers-icon {
+  display: flex;
+  width: 17px;
+  height: 17px;
+}
+
+.airbxb-layers-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.airbxb-layers-panel {
+  position: absolute;
+  left: 0;
+  top: 50px;
+  width: 324px;
+  max-height: min(70vh, 480px);
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.airbxb-layers.open {
+  z-index: 20;
+}
+
+.airbxb-layers.open .airbxb-layers-panel {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.airbxb-layers-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #717171;
+  margin: 2px 4px 8px;
+}
+
+.airbxb-layers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 8px;
+  margin-bottom: 12px;
+}
+
+.airbxb-layers-grid:last-child {
+  margin-bottom: 2px;
+}
+
+.airbxb-layers.is-bottom-left {
+  margin: 0 0 18px 18px;
+  z-index: 10;
+}
+
+.airbxb-layers.is-bottom-left .airbxb-layers-panel {
+  top: auto;
+  bottom: 50px;
+  left: 0;
+  transform: translateY(6px) scale(0.98);
+  transform-origin: bottom left;
+}
+
+.airbxb-layers.is-bottom-left.open .airbxb-layers-panel {
+  transform: none;
+}
+
+.airbxb-layers-option {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #222222;
+  text-align: center;
+}
+
+.airbxb-layers-option .airbxb-layers-preview {
+  height: 62px;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.airbxb-layers-option:hover .airbxb-layers-preview {
+  transform: scale(1.03);
+}
+
+.airbxb-layers-option.active .airbxb-layers-preview {
+  box-shadow: 0 0 0 2px #222222, inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.airbxb-layers-option.active {
+  font-weight: 700;
+}
+
+.airbxb-attrib-holder {
+  margin: 0 0 4px;
+}
+
+.airbxb-attrib-holder .wbb-attrib {
+  margin: 0 10px 4px 0;
+}
+
+.airbxb-layers-preview.is-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #fafafa, #eef2f7) !important;
+}
+
+.airbxb-layers-preview.is-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+}
+
+.airbxb-vector-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.airbxb-vector-layer canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.airbxb-vector-layer .maplibregl-control-container {
+    display: none;
+}
+
+.airbxb-hotel-hide {
+    display: none !important;
+}
+
+[data-wbb-pin="hidden"],
+[data-wbb-pin="hidden"] * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+[data-wbb-pin="grey"] {
+  opacity: 0.42 !important;
+  filter: grayscale(1) !important;
+  transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+[data-wbb-pin="grey"]:not(:hover) {
+  z-index: 0 !important;
+}
+
+[data-wbb-pin="grey"]:hover {
+  opacity: 1 !important;
+  filter: none !important;
+}
